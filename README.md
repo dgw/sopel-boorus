@@ -32,6 +32,16 @@ $ sopel-plugins enable gelbooru
 The `sopel-boorus` package is written with Python 3 and Sopel 8.0+ in mind.
 Installation on Python 2, or usage with Sopel 7.x, is not supported.
 
+## Configuring
+
+### `gelbooru`
+
+The `gelbooru` plugin requires API Access Credentials from your account options
+page. Run `sopel-plugins configure gelbooru`, click [the
+link](https://gelbooru.com/index.php?page=account&s=options), copy the string
+containing your `api_key` and `user_id`, then paste it into the configuration
+wizard. Input will be hidden; just press Enter after pasting.
+
 ## Using
 
 ### `danbooru`
