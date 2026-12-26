@@ -166,9 +166,14 @@ def gelbooru(bot, trigger):
 
 @plugin.url(r'https?://gelbooru\.com.*(?:\?|&)id\=([-_a-zA-Z0-9]+)')
 @plugin.output_prefix(OUTPUT_PREFIX)
+@plugin.echo()
 def gelbooru_url(bot, trigger):
     """Look up a Gelbooru post when linked in chat."""
-    # first, skip anything that isn't actually a post
+    # first, skip any messages that look like output from THIS plugin
+    if trigger.startswith(OUTPUT_PREFIX):
+        return plugin.NOLIMIT
+
+    # then skip anything that isn't actually a post
     # like a tracker issue or forum thread
     # (WAY easier to do it this way than in regex)
     if 'page=post' not in trigger:

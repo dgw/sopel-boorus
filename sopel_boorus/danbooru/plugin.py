@@ -137,8 +137,12 @@ def danbooru(bot, trigger):
 
 @plugin.url(r'https?://danbooru\.donmai\.us/(?:posts|post/show)/(\d+)/?(?:[?#].*|$)')
 @plugin.output_prefix(OUTPUT_PREFIX)
+@plugin.echo()
 def danbooru_url(bot, trigger):
     """Look up a Danbooru post when linked in chat."""
+    if trigger.startswith(OUTPUT_PREFIX):
+        return plugin.NOLIMIT
+
     data = fetch_post(trigger.group(1))
     post = DanbooruPost.new_from_json(data)
     say_post(bot, post, link=False)
