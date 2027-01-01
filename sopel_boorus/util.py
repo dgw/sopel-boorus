@@ -98,24 +98,32 @@ def normalize_ratings(tags: str) -> str:
 
     If no rating is present after checking all substitutions, appends
     ``rating:general`` to fetch only SFW results _unless_ the user searched for
-    a post by its hash.
+    a post by its hash or used the special ``any`` keyword.
     """
     if not tags:
-        tags = 'rating:general'
-    else:
-        tags = (
-            tags.replace('explicit', 'rating:explicit')
-            .replace('nsfw', 'rating:explicit')
-            .replace('lewd', 'rating:questionable')
-            .replace('safe', 'rating:general')
-            .replace('sfw', 'rating:general')
-        )
-    if 'rating:' not in tags and 'md5:' not in tags:
-        # no rating specified, and not searching by MD5 hash
-        # (never seen a booru use non-MD5 hashes, but this check should be made
-        # a bit more elegant if multiple hash algorithms need to be supported…)
-        tags += ' rating:general'
-    return tags.strip()
+        return 'rating:general'
+
+    tag_list = [tag.strip() for tag in tags.split(' ')]
+    mapping = {
+        'explicit': 'rating:explicit',
+        'nsfw': 'rating:explicit',
+        'lewd': 'rating:questionable',
+        'safe': 'rating:general',
+        'sfw': 'rating:general',
+    }
+
+    for i, tag in enumerate(tag_list):
+        if tag in mapping:
+            tag_list[i] = mapping[tag]
+
+    if 'any' in tag_list:
+        # explicitly asked for no rating filter, anything goes!
+        tag_list.remove('any')
+    elif 'rating:' not in tag_list and 'md5:' not in tag_list:
+        # no rating specified, and not searching by MD5 hash or using 'any'
+        tag_list.append('rating:general')
+
+    return ' '.join(tag_list).strip()
 
 
 class QueryCache:
